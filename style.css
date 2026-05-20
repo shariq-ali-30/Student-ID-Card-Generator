@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.container {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+.container .form {
+    width: 450px;
+    background-color: #fff;
+    border: 1.5px solid #E9F0F8;
+    border-radius: 10px;
+    padding: 0 25px 25px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.container .form .title,
+.container .id-card-container .title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.container .form .title div,
+.container .id-card-container .title div {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #D7E8FD;
+    color: #004ae8;
+    margin-left: -10px;
+}
+
+.container .form label {
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.container .form input,
+.container .form select {
+    width: 100%;
+    height: 45px;
+    margin-bottom: 16px;
+    font-size: 15px;
+    padding: 0 10px;
+    appearance: none;
+    border: 1.5px solid #D7DCE6;
+    outline: none;
+    border-radius: 5px;
+}
+
+.container .form input:focus,
+.container .form select:focus {
+    border: 1.5px solid #175CED;
+    outline: .5px solid #175CED;
+}
+
+.container .form .file-upload-btn {
+    display: block;
+    width: fit-content;
+    padding: 10px 15px;
+    border: 2px solid #175CED;
+    border-radius: 5px;
+    color: #175CED;
+    cursor: pointer;
+}
+
+.container .form .file-upload-btn i {
+    margin-right: 3px;
+    font-size: 16px;
+}
+
+.container .form button {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #175CED;
+    color: #fff;
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.container .form button:active {
+    background-color: #004ae8;
+}
+
+.container .border {
+    height: 560px;
+    border-right: 1px solid #EDEDED;
+}
+
+.container .id-card-container {
+    position: relative;
+    height: 587px;
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+}
+
+.container .id-card-container .id-card {
+    width: 350px;
+    height: 500px;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    border-radius: 10px;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.3s ease-out;
+}
+
+.container .id-card-container .id-card.active {
+    visibility: initial;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.container .id-card-container .id-card .card-header {
+    width: 120%;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    background-color: #175CED;
+    color: #fff;
+    border-radius: 10px 10px 200px 200px;
+}
+
+.container .id-card-container .id-card .card-header i {
+    font-size: 25px;
+}
+
+.container .id-card-container .id-card .card-header h3 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.container .id-card-container .id-card .image {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-top: -70px;
+    background-color: #fff;
+    border: 2px solid #175CED;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+}
+
+.container .id-card-container .id-card .image img {
+    width: 140px;
+}
+
+.container .id-card-container .id-card .full-name {
+    margin-top: 8px;
+    text-transform: capitalize;
+}
+
+.container .id-card-container .id-card .course {
+    color: #175CED;
+    font-weight: 500;
+    font-size: 14px;
+    margin-top: 3px;
+}
+
+.container .id-card-container .id-card .details {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.container .id-card-container .id-card .details div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.container .id-card-container .id-card .details div .property {
+    width: 100px;
+}
+
+.container .id-card-container .id-card .details div .value {
+    width: 200px;
+    padding-left: 20px;
+}
+
+.container .id-card-container .id-card .footer {
+    position: absolute;
+    bottom: 0;
+    height: 30px;
+    width: 100%;
+    background-color: #175CED;
+    border-radius: 0 0 10px 10px;
+}
+
+.container .id-card-container .message {
+    white-space: nowrap;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.container .id-card-container .message i {
+    color: #2f6df3;
+    font-size: 80px;
+    margin-bottom: 10px;
+}
+
+.container .id-card-container .message p {
+    font-size: 20px;
+    color: #175CED;
+    font-weight: 500;
+}
+
+.container .id-card-container .message span {
+    font-size: 14px;
+    color: #5B6C8D;
+}

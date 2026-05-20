@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    <title>Student ID Card Generator</title>
+</head>
+
+<body>
+
+    <!-- <h1>Student ID Card Generator</h1> -->
+        <div class="container">
+            <div class="form">
+                <div class="title">
+                    <div>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h4>Student Information</h4>
+                </div>
+
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter your name" id="fullName">
+
+                <label>CNIC</label>
+                <input type="number" placeholder="Enter your cnic number" id="cnic">
+
+                <label>Course</label>
+                <select id="course">
+                    <option value="" selected disabled>Select Course</option>
+                    <option>Modern Web & App Development</option>
+                    <option>Artificial Intelligence and Data Science</option>
+                    <option>UI UX Design With AI</option>
+                    <option>Devops Engineer</option>
+                    <option>Generative AI & Chatbot</option>
+                </select>
+
+                <label>Campus</label>
+                <select id="campus">
+                    <option value="" selected disabled>Select Campus</option>
+                    <option>Bahadurabad Campus</option>
+                    <option>Gulshan Campus</option>
+                    <option>North Karachi Campus</option>
+                    <option>Paposh Campus</option>
+                    <option>Malir Campus</option>
+                </select>
+
+                <label>Your Picture</label>
+                <label for="image" class="file-upload-btn">
+                    <span><i class="fa-solid fa-arrow-up-from-bracket"></i> Upload Image</span>
+                </label>
+                <input type="file" id="image" hidden>
+
+                <button onclick="generateIdCard()">Generate ID Card</button>
+            </div>
+
+            <div class="border"></div>
+
+            <div class="id-card-container">
+                <div class="title">
+                    <div>
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h4>ID Card Preview</h4>
+                </div>
+                <div class="id-card" id="idCard">
+
+                    <div class="card-header">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <h3>Saylani Mass IT Training</h3>
+                        <p>Excellence in IT Education</p>
+                    </div>
+
+                    <div class="image">
+                        <img src="" alt="Profile Image" id="studentImage">
+                    </div>
+
+                    <h2 class="full-name" id="studentName"></h2>
+
+                    <p class="course" id="studentCourse"></p>
+
+                    <div class="details">
+                        <div>
+                            <span class="property">Roll no</span><span>:</span><span class="value" id="studentRollNo"></span>
+                        </div>
+                        <div>
+                            <span class="property">Campus</span><span>:</span><span class="value" id="studentCampus"></span>
+                        </div>
+                        <div>
+                            <span class="property">CNIC</span><span>:</span><span class="value" id="studentCnic"></span>
+                        </div>
+                    </div>
+
+                    <div class="footer">
+                    </div>
+                </div>
+
+                <div class="message">
+                    <i class="fa-regular fa-address-card"></i>
+                    <p>Your ID Card will appear here</p>
+                    <span>Fill the form to generate ID Card</span>
+                </div>
+            </div>
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
