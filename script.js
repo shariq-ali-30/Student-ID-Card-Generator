@@ -3,6 +3,7 @@ var cnic = document.getElementById("cnic")
 var course = document.getElementById("course")
 var campus = document.getElementById("campus")
 var image = document.getElementById("image")
+var imageName = document.getElementById("imageName")
 
 var studentImage = document.getElementById("studentImage")
 var studentName = document.getElementById("studentName")
@@ -54,6 +55,8 @@ function generateIdCard() {
         messege.style.visibility = "hidden"
     }
 
+    idCard.scrollIntoView({ behavior: 'smooth' });
+
     studentName.innerText = fullName.value
     studentCnic.innerText = cnic.value
     studentCourse.innerText = course.value
@@ -66,8 +69,18 @@ function generateIdCard() {
     cnic.value = ""
     course.selectedIndex = 0
     campus.selectedIndex = 0
-    imageURL = ""
+    image.value = ""
+    imageName.style.display = "none"
+    imageName.innerText = ""
 }
+
+
+function showImageName() {
+    imageName.style.display = "block"
+    imageName.innerText = "Selected: " + image.files[0].name
+}
+
+
 
 function sweetie(icon, title, messege) {
     Swal.fire({

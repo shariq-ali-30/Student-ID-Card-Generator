@@ -12,8 +12,6 @@
 </head>
 
 <body>
-
-    <!-- <h1>Student ID Card Generator</h1> -->
         <div class="container">
             <div class="form">
                 <div class="title">
@@ -52,8 +50,9 @@
                 <label>Your Picture</label>
                 <label for="image" class="file-upload-btn">
                     <span><i class="fa-solid fa-arrow-up-from-bracket"></i> Upload Image</span>
+                    <p id="imageName"></p>
                 </label>
-                <input type="file" id="image" hidden>
+                <input type="file" id="image" hidden  onchange="showImageName()">
 
                 <button onclick="generateIdCard()">Generate ID Card</button>
             </div>

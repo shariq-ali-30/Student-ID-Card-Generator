@@ -3,6 +3,7 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -14,15 +15,18 @@ body {
 }
 
 .container {
-    padding: 20px;
+    width: 100%;
+    max-width: 1080px;
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
     gap: 50px;
 }
 
 .container .form {
-    width: 450px;
+    width: 100%;
+    max-width: 450px;
     background-color: #fff;
     border: 1.5px solid #E9F0F8;
     border-radius: 10px;
@@ -85,10 +89,13 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 .container .form .file-upload-btn {
-    display: block;
-    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-align: center;
     padding: 10px 15px;
-    border: 2px solid #175CED;
+    border: 2px dashed #175CED;
     border-radius: 5px;
     color: #175CED;
     cursor: pointer;
@@ -96,11 +103,28 @@ input[type=number]::-webkit-outer-spin-button {
 
 .container .form .file-upload-btn i {
     margin-right: 3px;
-    font-size: 16px;
+    font-size: 18px;
+}
+
+.container .form .file-upload-btn span {
+    font-size: 18px;
+}
+
+.container .form .file-upload-btn p {
+    display: none;
+    width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+    font-size: 14px;
+    margin-top: 10px;
 }
 
 .container .form button {
     padding: 12px;
+    text-align: center;
+    text-decoration: none;
     border: none;
     border-radius: 6px;
     background-color: #175CED;
@@ -123,14 +147,18 @@ input[type=number]::-webkit-outer-spin-button {
 .container .id-card-container {
     position: relative;
     height: 587px;
-    width: 450px;
+    width: 100%;
+    max-width: 450px;
+    padding: 0 25px 25px;
     display: flex;
     flex-direction: column;
 }
 
 .container .id-card-container .id-card {
-    width: 350px;
+    width: 100%;
+    max-width: 350px;
     height: 500px;
+    background-color: #fff;
     align-self: center;
     display: flex;
     flex-direction: column;
@@ -141,8 +169,8 @@ input[type=number]::-webkit-outer-spin-button {
     overflow: hidden;
     visibility: hidden;
     opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.3s ease-out;
+    transform: translateY(20px);
+    transition: all 0.2s ease;
 }
 
 .container .id-card-container .id-card.active {
@@ -255,4 +283,43 @@ input[type=number]::-webkit-outer-spin-button {
 .container .id-card-container .message span {
     font-size: 14px;
     color: #5B6C8D;
+}
+
+@media (max-width: 1000px) {
+
+    .container .border {
+        display: none;
+    }
+}
+
+@media (max-width: 992px) {
+
+    body {
+        height: auto;
+        padding: 20px 0;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .container .form,
+    .container .id-card-container {
+        box-shadow: none;
+        border: none;
+        padding: 0 16px;
+    }
+
+    .container .form .title div,
+    .container .id-card-container .title div {
+        margin-left: 0;
+    }
+
+    .container .id-card-container .id-card .details div .value {
+        width: 180px;
+    }
+
+    .container .form .file-upload-btn,
+    .container .form button {
+        cursor: initial;
+    }
 }
